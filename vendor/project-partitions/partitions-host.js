@@ -4,15 +4,15 @@
   const G = root || (typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : null);
   if (!G) return;
 
+  const UI =
+    G.__agPrismProjectPartitionsUi ||
+    (typeof window !== 'undefined' && window.__agPrismProjectPartitionsUi) ||
+    (typeof require === 'function' ? require('./partitions-ui.js') : null);
+  if (!UI) return;
+  const { safe, cssEsc, isFn, isObj, isStr, isArr, hasOwn, normKey, qs, ga } = UI;
+
+  /* @bundle-body-start */
   const CHANGE_THROTTLE_MS = 160;
-  const safe = (fn) => { try { return fn(); } catch { return undefined; } };
-  const cssEsc = (s) => (typeof CSS !== 'undefined' && typeof CSS.escape === 'function' ? CSS.escape(s) : String(s).replace(/["\\]/g, '\\$&'));
-  const isFn = (v) => typeof v === 'function';
-  const isObj = (v) => Boolean(v && typeof v === 'object');
-  const isStr = (v) => typeof v === 'string';
-  const isArr = Array.isArray;
-  const qs = (n, s) => n?.querySelector?.(s) || null;
-  const ga = (n, k) => n?.getAttribute?.(k);
   const findFiber = (node, prefix = '__reactFiber$') => {
     if (!node) return null;
     const fk = Object.keys(node).find((k) => k.startsWith(prefix) || (prefix === '__reactContainer$' && k.startsWith('__reactFiber$')));
@@ -63,19 +63,31 @@
     return 0;
   }
 
-  function isVisibleConversation(s) {
-    if (!isObj(s)) return false;
-    if (s.killed || s.archived || s.annotations?.archived || s.annotations?.hidden || s.forkParentConversationId) return false;
+  function isListableConversation(s) {
+    if (!isObj(s) || s.killed || s.annotations?.hidden || s.forkParentConversationId) return false;
     const meta = s.trajectoryMetadata || {};
     if (meta.parentConversationId || meta.isBattleModeFork || meta.sourceMetadata?.hideFromConversationList) return false;
     const tt = s.trajectoryType;
     return tt !== 'SIDE_QUESTION' && tt !== 'COMMIT_MESSAGE_GENERATION' && tt !== 2 && tt !== 3;
   }
 
+  const isVisibleConversation = (s) => isListableConversation(s) && !(s.archived || s.annotations?.archived);
+  const isArchivedConversation = (s) => isListableConversation(s) && Boolean(s.archived || s.annotations?.archived);
+
   function isRunningConversation(s) {
     if (!isObj(s)) return false;
     const st = s.status;
     return st === 2 || st === 'RUNNING' || st === 'CASCADE_RUN_STATUS_RUNNING' || Boolean(s.notFullyIdle || s.hasRunningSubagents || s.hasActiveChildren);
+  }
+
+  function isUnreadConversation(s, opts = null) {
+    if (!isObj(s)) return false;
+    const ann = isObj(opts?.pendingAnn) ? Object.assign({}, s.annotations, opts.pendingAnn) : s.annotations;
+    if (ann?.markedAsUnread) return true;
+    if (isRunningConversation(s) || opts?.isOpen) return false;
+    const modMs = parseTsMs(s.lastModifiedTime) || parseTsMs(s.updatedAt) || 0;
+    const viewMs = Math.max(parseTsMs(ann?.lastUserViewTime), parseTsMs(opts?.localLastViewedTime));
+    return modMs > 0 && viewMs > 0 && modMs > viewMs;
   }
 
   function extractProjectCallbacksFromRow(rowEl) {
@@ -131,10 +143,7 @@
     let storeUnsub = null;
     let pmsUnsub = null;
     let disposed = false;
-    let snapInitialized = false;
-    let lastSummariesRef = null;
-    let lastProjectsRef = null;
-    let lastPathname = '';
+    let lastRefs = null;
     let changeTimer = 0;
     let changePending = false;
     let lastNotifyAt = 0;
@@ -146,39 +155,27 @@
     let observedMarginList = null;
     let marginResizeObs = null;
     const nativeCallbacksByProject = new Map();
+    const archivedAtById = new Map();
 
     function readSnapshotRefs() {
       const st = safe(() => store?.getState?.());
-      const summariesRef = st?.trajectorySummaries?.summaries || st?.conversation?.summaries || null;
-      const projectsRef = safe(() => services?.core?.projectManagementService?.projectsStateProvider?.getState?.()) || null;
-      const pathname = String(win?.location?.pathname || '');
-      return { summariesRef, projectsRef, pathname };
+      return [
+        st?.trajectorySummaries?.summaries || st?.conversation?.summaries || null,
+        safe(() => services?.core?.projectManagementService?.projectsStateProvider?.getState?.()) || null,
+        st?.conversation?.localLastViewedTimes || null,
+        st?.trajectorySummaries?.pendingAnnotations || null,
+        st?.multiConvoLayout?.rootNode || null,
+        String(win?.location?.pathname || ''),
+      ];
     }
 
-    function syncSnapshotRefs() {
-      const cur = readSnapshotRefs();
-      lastSummariesRef = cur.summariesRef;
-      lastProjectsRef = cur.projectsRef;
-      lastPathname = cur.pathname;
-      snapInitialized = true;
-    }
+    const refsEqual = (a, b) => Boolean(a && b && a.length === b.length && a.every((v, i) => v === b[i]));
 
     function emitHostChangeThrottled(force = false) {
       if (disposed || !isFn(onHostChange)) return;
       const cur = readSnapshotRefs();
-      if (
-        !force &&
-        snapInitialized &&
-        cur.summariesRef === lastSummariesRef &&
-        cur.projectsRef === lastProjectsRef &&
-        cur.pathname === lastPathname
-      ) {
-        return;
-      }
-      lastSummariesRef = cur.summariesRef;
-      lastProjectsRef = cur.projectsRef;
-      lastPathname = cur.pathname;
-      snapInitialized = true;
+      if (!force && refsEqual(cur, lastRefs)) return;
+      lastRefs = cur;
 
       const now = Date.now();
       const elapsed = lastNotifyAt > 0 ? now - lastNotifyAt : CHANGE_THROTTLE_MS;
@@ -203,7 +200,7 @@
 
     function bindSubscriptions() {
       if (disposed) return;
-      if (!snapInitialized && (store || services)) syncSnapshotRefs();
+      if (!lastRefs && (store || services)) lastRefs = readSnapshotRefs();
       if (store && !storeUnsub && isFn(store.subscribe)) {
         storeUnsub = store.subscribe(() => emitHostChangeThrottled(false));
       }
@@ -299,36 +296,60 @@
       return { projects: result, seenIds: seen, fromHostCatalog };
     }
 
-    function readConversationsByProject(projects, untitledLabel) {
-      probe();
-      const map = new Map(), pathToProjectIds = new Map();
-      for (const p of projects) {
-        map.set(p.id, []);
-        for (const k of p.pathKeys) {
-          if (!pathToProjectIds.has(k)) pathToProjectIds.set(k, []);
-          pathToProjectIds.get(k).push(p.id);
+    function buildProjectLookup(projects) {
+      const byId = new Map(), byPath = new Map();
+      for (const p of projects || []) {
+        byId.set(p.id, p);
+        for (const k of p.pathKeys || []) {
+          if (!byPath.has(k)) byPath.set(k, []);
+          byPath.get(k).push(p.id);
         }
       }
+      return { byId, byPath };
+    }
+
+    function matchConvProjects(s, byId, byPath) {
+      const matched = new Set(), directPid = s.projectId || s.workspaceId || '';
+      if (directPid && byId.has(directPid)) matched.add(directPid);
+      for (const ws of isArr(s.workspaces) ? s.workspaces : []) {
+        const uris = isStr(ws) ? [ws] : [ws?.workspaceFolderAbsoluteUri, ws?.gitRootAbsoluteUri, ws?.uri, ws?.path].filter(Boolean);
+        for (const rawUri of uris) {
+          const pids = byPath.get(normalizeUriKey(rawUri));
+          if (pids) for (const pid of pids) matched.add(pid);
+        }
+      }
+      return matched;
+    }
+
+    const readSummariesState = () => {
       const st = safe(() => store?.getState?.());
-      const summaries = st?.trajectorySummaries?.summaries || st?.conversation?.summaries || {};
+      return {
+        st,
+        summaries: st?.trajectorySummaries?.summaries || st?.conversation?.summaries || {},
+        pendingAnnotations: st?.trajectorySummaries?.pendingAnnotations || {},
+      };
+    };
+    const convTitle = (s, pAnn, fallback) => String(pAnn?.title || s.annotations?.title || s.summary || s.title || '').trim() || fallback;
+    const convUpdatedMs = (s) => parseTsMs(s.lastModifiedTime) || parseTsMs(s.updatedAt) || parseTsMs(s.createdTime) || 0;
+
+    function readConversationsByProject(projects, untitledLabel) {
+      probe();
+      const map = new Map(), { byId, byPath } = buildProjectLookup(projects);
+      for (const p of projects) map.set(p.id, []);
+      const { st, summaries, pendingAnnotations } = readSummariesState();
+      const localViewed = st?.conversation?.localLastViewedTimes || {};
+      const openIds = collectOpenCascadeIds(st);
       for (const [cid, s] of Object.entries(summaries)) {
         if (!cid || !isVisibleConversation(s)) continue;
-        const matched = new Set(), directPid = s.projectId || s.workspaceId || '';
-        if (directPid && map.has(directPid)) matched.add(directPid);
-        for (const ws of isArr(s.workspaces) ? s.workspaces : []) {
-          const uris = isStr(ws) ? [ws] : [ws?.workspaceFolderAbsoluteUri, ws?.gitRootAbsoluteUri, ws?.uri, ws?.path].filter(Boolean);
-          for (const rawUri of uris) {
-            const pids = pathToProjectIds.get(normalizeUriKey(rawUri));
-            if (pids) for (const pid of pids) matched.add(pid);
-          }
-        }
+        const matched = matchConvProjects(s, byId, byPath);
         if (matched.size === 0) continue;
+        const pendingAnn = pendingAnnotations[cid];
         const item = {
           cascadeId: cid,
-          title: String(s.annotations?.title || s.summary || s.title || '').trim() || untitledLabel,
-          updatedAt: parseTsMs(s.lastModifiedTime) || parseTsMs(s.updatedAt) || parseTsMs(s.createdTime) || 0,
-          pinned: Boolean(s.annotations?.pinned),
-          unread: Boolean(s.annotations?.markedAsUnread),
+          title: convTitle(s, pendingAnn, untitledLabel),
+          updatedAt: convUpdatedMs(s),
+          pinned: Boolean(pendingAnn?.pinned ?? s.annotations?.pinned),
+          unread: isUnreadConversation(s, { pendingAnn, localLastViewedTime: localViewed[cid], isOpen: openIds.has(cid) }),
           conversationGroupId: String(s.annotations?.conversationGroupId || ''),
           running: isRunningConversation(s),
         };
@@ -336,6 +357,37 @@
       }
       for (const arr of map.values()) arr.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.updatedAt - a.updatedAt);
       return map;
+    }
+
+    function readArchivedConversations(projects, untitledLabel) {
+      probe();
+      const { byId, byPath } = buildProjectLookup(projects);
+      const { summaries, pendingAnnotations } = readSummariesState();
+      const items = [];
+      for (const [cid, s] of Object.entries(summaries)) {
+        if (!cid || !isArchivedConversation(s)) continue;
+        const pendingAnn = pendingAnnotations[cid];
+        if (pendingAnn?.archived === false) continue;
+        const matched = matchConvProjects(s, byId, byPath);
+        let projectName = '';
+        for (const pid of matched) { projectName = byId.get(pid)?.name || ''; if (projectName) break; }
+        if (!projectName && isArr(s.workspaces) && s.workspaces[0]) {
+          const ws = s.workspaces[0], u = isStr(ws) ? ws : (ws.workspaceFolderAbsoluteUri || ws.uri || ws.path || '');
+          const norm = normalizeUriKey(u);
+          if (norm) projectName = norm.split('/').filter(Boolean).pop() || '';
+        }
+        const updatedAt = convUpdatedMs(s);
+        const statusAt = parseTsMs(pendingAnn?.archivalStatusTimestamp) || parseTsMs(s.annotations?.archivalStatusTimestamp) || 0;
+        items.push({
+          cascadeId: cid,
+          title: convTitle(s, pendingAnn, untitledLabel),
+          projectName,
+          archivedAt: Math.max(archivedAtById.get(cid) || 0, statusAt) || updatedAt,
+          updatedAt,
+        });
+      }
+      items.sort((a, b) => b.archivedAt - a.archivedAt || b.updatedAt - a.updatedAt || (a.cascadeId < b.cascadeId ? -1 : 1));
+      return { items, total: items.length };
     }
 
     function getActiveCascadeId() {
@@ -398,22 +450,29 @@
       return isFn(it?.onClick) && safe(() => (it.onClick(), 1)) !== undefined;
     }
 
-    function isConversationOpenInPane(cid) {
-      if (!cid) return false;
-      probe();
-      const rootNode = safe(() => store?.getState?.()?.multiConvoLayout?.rootNode);
+    function collectOpenCascadeIds(st) {
+      const open = new Set();
+      const active = getActiveCascadeId();
+      if (active) open.add(active);
+      const rootNode = st?.multiConvoLayout?.rootNode;
       if (isObj(rootNode)) {
         const stack = [rootNode];
         while (stack.length) {
           const n = stack.pop();
           if (!isObj(n)) continue;
-          if (n.type === 'pane' && n.cascadeId === cid) return true;
+          if (n.type === 'pane' && isStr(n.cascadeId) && n.cascadeId) open.add(n.cascadeId);
           if (isArr(n.children)) for (let i = 0; i < n.children.length; i++) stack.push(n.children[i]);
           if (n.first) stack.push(n.first);
           if (n.second) stack.push(n.second);
         }
       }
-      return getActiveCascadeId() === cid;
+      return open;
+    }
+
+    function isConversationOpenInPane(cid) {
+      if (!cid) return false;
+      probe();
+      return collectOpenCascadeIds(safe(() => store?.getState?.())).has(cid);
     }
 
     const navHomeIfActive = (cid) => { if (getActiveCascadeId() === cid) navigateViaHost([{ to: '/' }], '/'); };
@@ -432,19 +491,35 @@
     async function archiveConversation(cid) {
       if (!cid) return { ok: false };
       probe();
+      const markArchivedNow = () => {
+        archivedAtById.set(cid, Date.now());
+        if (archivedAtById.size > 500) archivedAtById.delete(archivedAtById.keys().next().value);
+      };
       if (isFn(client?.updateConversationAnnotations)) {
         const r = await updateAnnotations(cid, { archived: true });
-        if (r.ok) navHomeIfActive(cid);
+        if (r.ok) { markArchivedNow(); navHomeIfActive(cid); }
         return r;
       }
-      return tryNative(cid, 'archive') ? { ok: true, silent: true } : { ok: false };
+      if (tryNative(cid, 'archive')) { markArchivedNow(); return { ok: true, silent: true }; }
+      return { ok: false };
     }
 
-    const unarchiveConversation = (cid) => updateAnnotations(cid, { archived: false });
+    const unarchiveConversation = (cid) => { archivedAtById.delete(cid); return updateAnnotations(cid, { archived: false }); };
     const togglePinConversation = (cid, next, gid = '') =>
       updateAnnotations(cid, next && gid ? { pinned: true, conversationGroupId: '' } : { pinned: Boolean(next) });
-    const setConversationUnread = (cid, unread) =>
-      (!unread && tryNative(cid, 'mark-read') ? Promise.resolve({ ok: true }) : updateAnnotations(cid, { markedAsUnread: Boolean(unread) }));
+    const setConversationUnread = (cid, unread) => {
+      if (!unread && tryNative(cid, 'mark-read')) return Promise.resolve({ ok: true });
+      const ann = { markedAsUnread: Boolean(unread) };
+      if (!unread) {
+        const { st, summaries } = readSummariesState(), s = summaries[cid];
+        const modMs = s ? convUpdatedMs(s) : 0;
+        if (!s?.annotations?.markedAsUnread && isUnreadConversation(s, { localLastViewedTime: st?.conversation?.localLastViewedTimes?.[cid] })) {
+          const nowMs = Math.max(Date.now(), modMs + 1000);
+          ann.lastUserViewTime = { seconds: BigInt(Math.floor(nowMs / 1000)), nanos: (nowMs % 1000) * 1e6 };
+        }
+      }
+      return updateAnnotations(cid, ann);
+    };
 
     function renameConversation(cid, raw) {
       const title = String(raw || '').trim().slice(0, 200);
@@ -573,6 +648,7 @@
       probe,
       readProjects,
       readConversationsByProject,
+      readArchivedConversations,
       getActiveCascadeId,
       navigateToConversation: (cascadeId) => {
         if (!cascadeId) return;
@@ -601,9 +677,6 @@
     };
   }
 
-  const FORBIDDEN_PARTITION_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-  const hasOwn = Object.prototype.hasOwnProperty;
-  const isSafeMapKey = (k) => isStr(k) && k.length > 0 && !FORBIDDEN_PARTITION_KEYS.has(k);
   const copySafeMap = (src, pickVal) => {
     const out = Object.create(null);
     if (!isObj(src) || isArr(src)) return out;
@@ -611,8 +684,8 @@
     for (const k of Object.keys(src)) {
       if (count >= 500) break;
       if (!hasOwn.call(src, k)) continue;
-      const pid = isStr(k) ? k.trim().slice(0, 128) : '';
-      const val = isSafeMapKey(pid) ? pickVal(src[k]) : undefined;
+      const pid = normKey(k);
+      const val = pid ? pickVal(src[k]) : undefined;
       if (val === undefined) continue;
       if (!hasOwn.call(out, pid)) count += 1;
       out[pid] = val;
@@ -632,7 +705,11 @@
         const name = isStr(p.name) ? p.name.trim().slice(0, 60) : '';
         if (!id || !name || validIds.has(id)) continue;
         validIds.add(id);
-        partitions.push({ id, name, collapsed: Boolean(p.collapsed) });
+        const rawColor = isStr(p.color) ? p.color.trim() : '';
+        const color = /^#[0-9a-fA-F]{6}$/.test(rawColor) ? rawColor.toUpperCase() : '';
+        const item = { id, name, collapsed: Boolean(p.collapsed) };
+        if (color) item.color = color;
+        partitions.push(item);
       }
     }
     const p2p = copySafeMap(parsed.projectToPartition, (v) => {
@@ -643,39 +720,62 @@
     return { version: 1, partitions, projectToPartition: p2p, expandedProjects: exp };
   }
 
-  function buildPartitionsRenderSig({ enabled, lang, nowLabel, state, activeCid, projects, projectsByPart, convsByProject, showAllConvsFor, maxVisibleConvs, formatRelativeTime }) {
-    const parts = [enabled ? '1' : '0', lang, activeCid || ''];
+  function summarizeConvFlags(convs) {
+    let running = 0, unread = 0;
+    for (let i = 0; i < (convs?.length || 0); i++) {
+      if (convs[i].running) running = 1;
+      else if (convs[i].unread) unread = 1;
+    }
+    return { running, unread };
+  }
+
+  function buildPartitionsRenderSig(enabled, lang, nowLabel, state, activeCid, projects, projectsByPart, convsByProject, gitInfoByProject, archivedCount, showAllConvsFor, maxVisibleConvs, formatRelativeTime) {
+    const parts = [enabled ? '1' : '0', lang, activeCid || '', `A:${archivedCount || 0}`];
     for (const p of state.partitions) {
-      parts.push(`P:${p.id}:${p.name}:${p.collapsed ? 1 : 0}`);
+      const pProjs = projectsByPart.get(p.id) || [];
+      let pRun = 0, pUnr = 0;
+      if (p.collapsed) {
+        for (const proj of pProjs) {
+          const st = summarizeConvFlags(convsByProject.get(proj.id));
+          pRun |= st.running; pUnr |= st.unread;
+        }
+      }
+      parts.push(`P:${p.id}:${p.name}:${p.collapsed ? 1 : 0}:${p.color || ''}:${pRun}:${pUnr}`);
       if (p.collapsed) continue;
-      for (const proj of projectsByPart.get(p.id) || []) {
-        const exp = Boolean(state.expandedProjects && hasOwn.call(state.expandedProjects, proj.id) && state.expandedProjects[proj.id]);
+      for (const proj of pProjs) {
+        const exp = Boolean(state.expandedProjects?.[proj.id]);
         const sa = showAllConvsFor.has(proj.id);
-        parts.push(`J:${proj.id}:${proj.name}:${exp ? 1 : 0}:${sa ? 1 : 0}`);
-        if (!exp) continue;
         const convs = convsByProject.get(proj.id) || [];
+        const st = exp ? { running: 0, unread: 0 } : summarizeConvFlags(convs);
+        const g = gitInfoByProject?.[proj.id] || null;
+        parts.push(`J:${proj.id}:${proj.name}:${exp ? 1 : 0}:${sa ? 1 : 0}:${st.running}:${st.unread}:${g ? `${g.branch || ''}|${g.displayUrl || ''}|${g.repoCount || 1}` : ''}`);
+        if (!exp) continue;
         const lim = sa ? convs.length : Math.min(convs.length, maxVisibleConvs);
         parts.push(`N:${convs.length}`);
         for (let i = 0; i < lim; i++) {
           const c = convs[i];
-          parts.push(`C:${c.cascadeId}:${c.title}:${c.pinned ? 1 : 0}:${c.unread ? 1 : 0}:${c.running ? 1 : 0}:${c.running ? '' : formatRelativeTime(c.updatedAt, nowLabel)}`);
+          parts.push(`C:${c.cascadeId}:${c.title}:${c.pinned ? 1 : 0}:${c.unread ? 1 : 0}:${c.running ? 1 : 0}:${c.running || c.unread ? '' : formatRelativeTime(c.updatedAt, nowLabel)}`);
         }
       }
     }
     parts.push(`K:${projects.length}`);
     return parts.join('\x1f');
   }
+  /* @bundle-body-end */
 
   const hostApi = {
     CHANGE_THROTTLE_MS,
     normalizeUriKey,
     parseTsMs,
     isVisibleConversation,
+    isArchivedConversation,
     isRunningConversation,
+    isUnreadConversation,
     extractProjectCallbacksFromRow,
     findSidebarVirtualizer,
     measurePartitionMarginOffset,
     normalizePartitionsState,
+    summarizeConvFlags,
     buildPartitionsRenderSig,
     createHostBridge,
   };

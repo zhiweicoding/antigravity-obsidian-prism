@@ -2,6 +2,7 @@
 import { sanitizeSecretText } from '../../sidecars/daemon/redact.mjs';
 import { PARTITIONS_MAX_PAYLOAD_BYTES } from './constants.mjs';
 import { serializeJsonForEval } from './fs-atomic.mjs';
+import { resolveProjectsGitInfo } from './project-git-info.mjs';
 
 const EMPTY_PARTITIONS_STATE = Object.freeze({
   version: 1,
@@ -92,6 +93,15 @@ export async function handleProjectPartitionsBinding(
     }
     if (tasks.length > 0) await Promise.allSettled(tasks);
     return { ok: true, data: saved };
+  }
+
+  if (action === 'gitInfo') {
+    const gitMap = resolveProjectsGitInfo(parsed.projects);
+    const gitExpr = `(() => { try { (window.__agPrismProjectPartitions || globalThis.__agPrismProjectPartitions)?.applyGitInfo?.(${serializeJsonForEval(gitMap)}); } catch {} })()`;
+    if (checkCtx()) {
+      await sendFireAndForgetEval(entry.session, gitExpr, executionContextId, 2000);
+    }
+    return { ok: true, data: gitMap };
   }
 
   return { ok: false, error: `Unknown projectPartitions action: ${action || 'empty'}` };
