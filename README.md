@@ -2,21 +2,21 @@
 
 <img src="assets/logo.svg" width="96" height="96" alt="Obsidian Prism Logo" />
 
-# Obsidian Prism
+# Antigravity Obsidian Prism
 
-**A native optical UI suite for Google Antigravity**
+**Enhanced Community Fork of [Obsidian Prism](https://github.com/RMvdesi/obsidian-prism) — Native Optical UI Suite for Google Antigravity**
 
-**English (Current)** | [简体中文](./docs/README.zh-CN.md)
+**English (Current)** | [简体中文](./docs/README.zh-CN.md) | [繁體中文](./docs/README.zh-TW.md) | [日本語](./docs/README.ja.md) | [한국어](./docs/README.ko.md)
 
-Four dark & daylight themes · 2D Flat Periodic Model Picker (default) & 3D Mode · 512K context vial · Reasoning effort slider · Pixel companions · Custom Static / Video Wallpaper (Beta) · Chat Mode (Beta)
+Custom Partition Colors · Project Git Branch & Remote Display · Archive-Order Archived List & One-Click Undo · macOS Titlebar Clickability Fix · Unread Dots & Row Quick Actions
 
-[**Roadmap & Channel Registry**](./docs/ROADMAP.md) · [**Host Compatibility Matrix**](./docs/host-compat/matrix.md) · [**Changelog**](./CHANGELOG.md) · [**Releases**](https://github.com/RMvdesi/obsidian-prism/releases) · [**Discussions**](https://github.com/RMvdesi/obsidian-prism/discussions) · [**Issues**](https://github.com/RMvdesi/obsidian-prism/issues)
+[**Fork Repo**](https://github.com/zhiweicoding/antigravity-obsidian-prism) · [**Upstream Repo (`RMvdesi/obsidian-prism`)**](https://github.com/RMvdesi/obsidian-prism) · [**Roadmap & Channel Registry**](./docs/ROADMAP.md) · [**Host Compatibility Matrix**](./docs/host-compat/matrix.md) · [**Changelog**](./CHANGELOG.md)
 
 <p>
-  <a href="https://github.com/RMvdesi/obsidian-prism/releases"><img src="https://img.shields.io/github/v/release/RMvdesi/obsidian-prism?style=flat-square&color=3186ff&label=Release" alt="Latest Release" /></a>
+  <a href="https://github.com/RMvdesi/obsidian-prism"><img src="https://img.shields.io/badge/Upstream-RMvdesi%2Fobsidian--prism%20v1.0.9--beta.4-3186ff?style=flat-square" alt="Upstream RMvdesi/obsidian-prism v1.0.9-beta.4" /></a>
   <img src="https://img.shields.io/badge/Version-1.0.9--beta.4-0f172a?style=flat-square" alt="Version 1.0.9-beta.4" />
+  <img src="https://img.shields.io/badge/Fork%20Branch-custom%2Fv1.0.9--beta.4-059669?style=flat-square" alt="Fork Branch custom/v1.0.9-beta.4" />
   <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20Universal%20%7C%20Linux-1e293b?style=flat-square" alt="Platform" />
-  <a href="https://github.com/RMvdesi/obsidian-prism/actions"><img src="https://img.shields.io/github/actions/workflow/status/RMvdesi/obsidian-prism/ci.yml?branch=main&style=flat-square&label=CI" alt="CI Status" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-2563eb?style=flat-square" alt="License: GPL-3.0" /></a>
   <a href="./NOTICE"><img src="https://img.shields.io/badge/Attribution-Required%20(NOTICE)-8b5cf6?style=flat-square" alt="Attribution Required" /></a>
 </p>
@@ -27,33 +27,104 @@ Four dark & daylight themes · 2D Flat Periodic Model Picker (default) & 3D Mode
   <img src="assets/screenshots/hero-dark.webp" width="100%" alt="Obsidian Prism v1.0.9-beta.4 showcase" />
 </picture>
 
-<sub>Footage is rendered frame by frame by an offline stage that runs this repository's front-end source directly. All workspaces and conversations shown are fictional.</sub>
+<sub>Footage is rendered frame by frame by an offline stage that runs upstream Obsidian Prism's front-end source directly. All workspaces and conversations shown are fictional.</sub>
 
 </div>
 
+> **Upstream Attribution & Fork Notice (`GPL-3.0-only` + Section 7 `NOTICE`)**
+>
+> Built upon **[Obsidian Prism](https://github.com/RMvdesi/obsidian-prism)** (`v1.0.9-beta.4`, commit `2e825ec`) by **[@RMvdesi](https://github.com/RMvdesi)**, licensed under **[GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html)**. Upstream component notices are preserved in [`NOTICE`](./NOTICE) and [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
+> This repository ([`zhiweicoding/antigravity-obsidian-prism`](https://github.com/zhiweicoding/antigravity-obsidian-prism)) is an **independent, unofficial modified fork** and is not an official release of `RMvdesi/obsidian-prism`.
+
 > **Non-Affiliation & Trademark Disclaimer**
 >
-> **Obsidian Prism is an independent open-source project and is not affiliated with or endorsed by Google LLC.**
-> References to “Antigravity” and “Google” are strictly for compatibility and descriptive purposes.
+> **Obsidian Prism and this fork are independent open-source projects and are not affiliated with or endorsed by Google LLC.**
+> References to "Antigravity" and "Google" are strictly for compatibility and descriptive purposes.
 
 ---
 
-## Highlights
+## About Upstream & Special Thanks
+
+| Item | Details |
+| :--- | :--- |
+| **Upstream Project** | [**Obsidian Prism (`RMvdesi/obsidian-prism`)**](https://github.com/RMvdesi/obsidian-prism) |
+| **Upstream Author** | [**@RMvdesi**](https://github.com/RMvdesi) |
+| **Base Version / Commit** | `v1.0.9-beta.4` (`2e825ec`, 2026-12-04) |
+| **Fork Repository / Branch** | [`zhiweicoding/antigravity-obsidian-prism`](https://github.com/zhiweicoding/antigravity-obsidian-prism) (`custom/v1.0.9-beta.4`, modified `2026-12-06`) |
+| **Open-Source License** | `GPL-3.0-only` + Section 7 [`NOTICE`](./NOTICE) |
+
+### What Is Upstream `RMvdesi/obsidian-prism`?
+
+[**Obsidian Prism**](https://github.com/RMvdesi/obsidian-prism) is a native optical UI suite and workflow enhancement plugin for Google Antigravity, authored and maintained by **[@RMvdesi](https://github.com/RMvdesi)** with zero third-party runtime npm dependencies. Its architecture combines a local persistent daemon (`127.0.0.1`), CDP injection, and 24 strictly budgeted on-demand channels (`Ch1` microkernel + `Ch2`–`Ch24` opt-in modules) while preserving 300Hz zero-degradation performance:
+
+- **4 Smoked Obsidian Dark & Daylight Themes**: `Obsidian Dark`, `Warm Charcoal`, `Daylight Crystal`, and `Warm Alabaster`, synced across extension `iframe` panels.
+- **2D Flat Periodic Model Picker (Default) & 3D Keyboard Mode (`Ch8`)**: Lightweight pure-DOM picker by default (`0` resident WebGL2 contexts) with optional full 3D tactile keyboard mode.
+- **512K Context Vial, Dual-Window Quota Telemetry & Reasoning Effort Slider**: 5-hour + weekly quota depletion forecasts, cache hit rate, main vs. subagent token split, and starfield effort / Orchestrator cut-crystal bar.
+- **Thought & Title Translator (`Ch5`)**: Zero-config machine translation or OpenAI-compatible streaming translation with OS proxy auto-detection and `1-Click Diagnose`.
+- **Sidebar Project Partitions (`Ch17`), Prism Control Dock (`Ch20`), Pixel Companions, Chat Mode (Beta), Wallpapers (Beta) & Omni Workbench**: Custom 3-level project hierarchy, top-right floating/docked control panel, side-pane `206 Range` streaming viewer, inline Diff previews, sticky/foldable code blocks, and `/btw` / slash shortcuts.
+- **Strict Engineering Gates**: 9 first-class UI languages, zero `innerHTML`, zero runtime `:is()`, and 28 automated architecture, security, i18n, and bundle-budget gates.
+
+### Special Thanks to [@RMvdesi](https://github.com/RMvdesi)
+
+Heartfelt thanks to **[@RMvdesi](https://github.com/RMvdesi)** for designing, engineering, and open-sourcing **Obsidian Prism** (as well as [`RMvdesi/prism-periodic-console`](https://github.com/RMvdesi/prism-periodic-console)), laying down such a clean modular channel system, thoughtful visual craft, and strict security/performance standards that made these workflow customizations a joy to build!
+
+If you enjoy this plugin, please consider giving a star to the upstream repository: [**github.com/RMvdesi/obsidian-prism**](https://github.com/RMvdesi/obsidian-prism). Many thanks as well to all [upstream community contributors](./docs/CONTRIBUTORS.md) and the MIT open-source upstream projects credited below.
+
+---
+
+## What This Enhanced Fork Supports
+
+All enhancements target **`Ch17 projectPartitions`** and titlebar dock/theme usability while remaining strictly **within all 28/28 upstream architectural, security, 9-locale, and bundle-budget gates** (`Ch17 = 65,446 B / 65,536 B`, zero obfuscation):
+
+| Enhancement | Summary | Key Files |
+| :--- | :--- | :--- |
+| **Custom Partition Colors** | Per-group 8 preset swatches + `<input type="color">` picker + Reset, persisted in `project-partitions.json` | `src/config/store.cjs`, `vendor/project-partitions/*` |
+| **Project Git Branch & Remote Info** | Live branch + sanitized remote repository display on projects, one-click Copy Git URL, pure `node:fs` read-only inspector | `src/daemon/project-git-info.mjs`, `src/daemon/project-partitions-rpc.mjs` |
+| **Archived Conversations List & Sequential Undo** | Archived bar + `Projects` header trigger, sorted strictly by archive time, inline search filter, 40-item paging, 1-click Undo | `vendor/project-partitions/partitions-host.js`, `partitions-client.js`, `partitions-widgets.js` |
+| **Hover `⋮` Quick Menu on Partition Rows** | Non-shifting hover overlay `[Archive][⋮]` restoring direct conversation menu access inside custom partitions | `vendor/project-partitions/partitions-ui.js`, `partitions-widgets.js`, `partitions-client.js` |
+| **Full 9-Locale & Hygiene Refactor** | All 10 new UI strings translated cleanly across all 9 locales; extracted `builder-project-partitions.cjs` & `partitions-widgets.js` | `src/channels/builder-project-partitions.cjs`, `vendor/project-partitions/*` |
+
+### Detailed New Capabilities
+
+1. **Custom Editable Project Partition Colors (`Ch17 projectPartitions`)**:
+   - Open any project partition's `⋮` menu to pick from **8 curated preset swatches**, open the **full-spectrum native color picker (`<input type="color">`)**, or **Reset to Default**.
+   - Validated in `src/config/store.cjs` (`#RRGGBB` uppercase; omitted when cleared) and atomically persisted across restarts in `project-partitions.json`.
+   - Harmoniously tints the partition header dot and title, the vertical left guide rail, and child project folder icons across both dark and light themes.
+2. **Project Git Branch & Sanitized Remote Address (`Ch17` + Read-Only Daemon Inspector)**:
+   - Displays each partitioned project's active **Git branch** and **sanitized remote slug** (e.g., `main · owner/repo`, normalizing `ssh.github.com:443` remotes to `github.com`).
+   - Click the inline Git badge directly or choose **Copy Git URL** from the project's `⋮` menu to copy the repository URL to clipboard with toast confirmation.
+   - Implemented in [`src/daemon/project-git-info.mjs`](./src/daemon/project-git-info.mjs) using pure read-only `node:fs` calls (zero `child_process`), stripping embedded URL credentials, blocking symlinks/UNC/NT device paths, supporting Git worktree `.git` files, and caching for `15s`.
+3. **Archived Conversations List with Archive-Order Sorting & One-Click Undo (`Ch17`)**:
+   - Adds an **Archived** bar at the top of the partitioned sidebar displaying the live archived conversation count, plus an archive-list button in the `Projects` header.
+   - Sorts entries strictly in **reverse-chronological archive order** using `Math.max(localArchivedAt, annotations.archivalStatusTimestamp) || updatedAt`, keeping newly archived conversations immediately at the top and preserving accurate archive order across restarts.
+   - Supports **real-time inline filtering**, **40-item incremental pagination ("Show more")**, and **one-click sequential Undo/Restore** with feedback toast.
+4. **Hover Three-Dot (`⋮`) Quick Menu on Partitioned Conversation Rows (`Ch17`)**:
+   - Restores parity with the native Antigravity sidebar: hovering a conversation row in a custom partition reveals both the **Archive** button and a **`⋮` More Options** button inside a non-shifting fade capsule (`.ag-pp-acts`), opening an anchored menu (Rename, Mark read/unread, Pin/Unpin, Archive/Restore, Delete).
+5. **Engineering Hygiene & Gate Compliance**:
+   - Extracted [`src/channels/builder-project-partitions.cjs`](./src/channels/builder-project-partitions.cjs) and [`vendor/project-partitions/partitions-widgets.js`](./vendor/project-partitions/partitions-widgets.js) to keep all modules under strict `<= 800 lines / <= 40 KB` limits and within `Ch17`'s `65,536 B` budget (`65,446 B`) without obfuscation.
+   - Expanded [`test/project-partitions.test.mjs`](./test/project-partitions.test.mjs) to 24 unit/VM tests and verified on live `Antigravity/2.38.0` via CDP (`brokenCritical=0`, `HEALTHY`).
+
+---
+
+## Bugs Fixed in This Fork
+
+| Issue | Symptom & Root Cause | Fix Implemented |
+| :--- | :--- | :--- |
+| **Hover Archive Button Missing in Partitions** | Conversation rows inside `Ch17` custom partitions had right-click Archive only; hover `.ag-pp-arch` button was missing and hover controls risked shifting status dots. | Restored hover `.ag-pp-arch` alongside `.ag-pp-more` inside a two-layer opaque left-fade overlay (`.ag-pp-acts`) keeping `padding-right` constant and preventing dot jitter. |
+| **Unread Dot Missing for Completed-Unviewed Runs** | After an agent run completed while unviewed, partitioned rows and collapsed folders/groups did not display unread indicator dots. | Fixed unread detection via `lastModifiedTime > max(annotations.lastUserViewTime, localLastViewedTimes[cid])`, added rolled-up unread/running dots on collapsed project & partition headers, and added a `lastUserViewTime` mark-read fallback. |
+| **Top-Right Titlebar Buttons Unclickable on macOS** | Clicking the theme toggle (`☀`, `#ag-prism-theme-toggle`) or Prism Control Dock toggle (`△`, `.ag-prism-dock-trigger`) did nothing on macOS (`Antigravity/2.38.0`). Root cause: `[data-testid="pane-titlebar-toolbar"]` carries `-webkit-app-region: drag`, which injected buttons inherited so Electron swallowed mouse clicks as window drags. | Added `-webkit-app-region: no-drag; app-region: no-drag;` to `#ag-prism-theme-toggle` in [`style.css`](./style.css) and to `.ag-prism-dock-trigger` in [`vendor/prism-dock/dock-shell.js`](./vendor/prism-dock/dock-shell.js), restoring reliable click handling for both buttons and sidebar opening. |
+| **Top-Edge Popup Clipping & `ssh.github.com:443` Display** | Menus triggered near the top of the viewport could clip slightly above `y = 0`, and SSH remotes over HTTPS port `443` displayed `ssh.github.com:443` literally. | Clamped popup coordinates to `top >= 8` in `positionPopup` and normalized `ssh.github.com:443` to `github.com` in `sanitizeGitRemoteUrl`. |
+
+---
+
+## Upstream Highlights & Visual Overview
 
 - **Four themes, one click**: **Obsidian Dark** and **Warm Charcoal**, plus **Daylight Crystal** and **Warm Alabaster** — with automatic light/dark following and unified Smoked Obsidian faceted surfaces.
-- **2D Flat Periodic Model Picker (Default · -80%+ Payload, 0 Resident WebGL) + Optional 3D Keyboard Mode**: `Ch8` now defaults to a crisp pure-DOM **2D Flat Periodic Model Picker** (~80%+ smaller payload than the 3D bundle, `~160 KB vs ~831 KB`, `0` resident WebGL2 contexts, `0` AudioContext, `0` continuous `rAF` loops). Prefer tactile 3D keys? Switch back to **3D Keyboard Mode** (`periodicModelPicker: "keyboard3d"`) anytime in Settings.
+- **2D Flat Periodic Model Picker (Default · -80%+ Payload, 0 Resident WebGL) + Optional 3D Keyboard Mode**: `Ch8` defaults to a pure-DOM **2D Flat Periodic Model Picker** (`~160 KB vs ~831 KB`, `0` resident WebGL2 contexts) with **3D Keyboard Mode** (`periodicModelPicker: "keyboard3d"`) available in Settings.
 - **Context & dual-window quota you can see**: A living 512K context vial next to the composer opens a breakdown popover with 5-hour + weekly quota forecasts, cache hit rate, and main vs. subagent token attribution.
-- **Reasoning effort at your fingertips**: A starfield slider lives inside the model menu; selecting Orchestrator transforms it into a light-refracting cut-crystal bar and reflects the active invoked sub-model on the keycap.
-- **Thinking & titles you can read**: Translate chain-of-thought in real time (**Immersive** or **Stacked Bilingual**) with **1-Click Diagnose**, OS proxy auto-detection + manual HTTP/SOCKS5 proxy, and optional tool-summary & session-title translation.
-- **Wave P3 300Hz Zero-Degradation Performance**: True Class-A performance engineering with zero quality loss — keeps frosted glass (`backdrop-filter`) and smooth GPU animations intact while eliminating runtime `:is()` universal rules (`230 → 0`), interactive layout thrashing (`92.7 → 300.0 fps` mouse sweep), and idle GPU drain (`0fps` sleep + decoupled `homeGlow` / `homeRipple`).
-- **Sidebar Project Partitions (`Ch17 projectPartitions`)**: Opt-in on-demand module (`0 B` compiled/injected/resident when off) adding a 3-level project partition hierarchy with atomic `project-partitions.json` persistence across restarts.
-- **Custom Static / Live Video Wallpaper (Beta)**: Off by default (`0 B` overhead); loads local images and MP4/WebM videos read-only with opacity, blur, dim, **`convOverlay` (`0%..100%`) conversation scrim opacity slider**, Browser Hole avoidance, and `0fps` pause when hidden.
-- **9 First-Class UI Languages**: Complete coverage across `en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `es`, `fr`, `de`, and `tr` (`0` CJK characters in non-CJK locales).
-- **Pixel companions, Chat Mode (Beta) & Omni workbench**: 11 day/night habitat pixel props with 3-layer GPU ambient lighting, a dedicated Chat workspace (`sidebarStudio`), a side-pane browser + `127.0.0.1` Range streaming file viewer + inline Diff preview, and right-click `/btw` & slash shortcuts.
-
----
-
-## Visual Overview
+- **Reasoning effort & Thought Translator (`Ch5`)**: Starfield effort slider / Orchestrator cut-crystal bar inside the model menu; real-time **Immersive** or **Stacked Bilingual** chain-of-thought translation with **1-Click Diagnose** and OS proxy auto-detection.
+- **Wave P3 300Hz Zero-Degradation Performance**: Keeps frosted glass (`backdrop-filter`) and smooth GPU animations intact while eliminating runtime `:is()` universal rules (`230 → 0`), interactive layout thrashing (`92.7 → 300.0 fps` mouse sweep), and idle GPU drain (`0fps` sleep).
+- **Custom Static / Live Video Wallpaper (Beta · `Ch7`), Pixel Companions, Chat Mode (Beta) & Omni Workbench**: Read-only local images/MP4/WebM wallpapers with `convOverlay` scrim slider, 11 day/night pixel habitat props, dedicated Chat workspace (`sidebarStudio`), `127.0.0.1` Range streaming file viewer, inline Diff previews, sticky/foldable code blocks, and right-click `/btw` & slash shortcuts.
 
 ### 1. Four Themes
 
@@ -70,51 +141,30 @@ Four dark & daylight themes · 2D Flat Periodic Model Picker (default) & 3D Mode
 
 ### 2. Optical Details: Context Vial · Effort Slider · Cut Crystal
 
-Click the vial to open the usage popover with context slices, 5-hour & weekly quota headroom. The effort slider lights up its starfield as you climb tiers, and Orchestrator appears as a cut-crystal bar.
-
 <p align="center">
   <img src="assets/screenshots/optics.webp" width="100%" alt="512K context vial, reasoning effort slider and Orchestrator cut crystal" />
 </p>
 
-### 3. Pixel Companions
-
-Drag the companions above the composer and stack them five high; under the right conditions the purple cat dons a rainbow aurora cape, beside 11 day/night pixel habitat props. They doze off when idle and can be turned off in settings.
+### 3. Pixel Companions & 4. Chat Mode (Beta)
 
 <p align="center">
   <img src="assets/screenshots/companions.webp" width="100%" alt="Pixel companions tower and rainbow easter egg" />
 </p>
 
-### 4. Chat Mode (Beta)
-
-Off by default — enable it under **Settings → Appearance → Beta**. A switcher at the top of the sidebar flips between Code and Chat, with folders for everyday conversations and project-scoped permissions that never touch global Code settings.
-
 <p align="center">
   <img src="assets/screenshots/chat-mode.webp" width="100%" alt="Chat Mode (Beta)" />
 </p>
 
-### 5. More Capabilities
-
-- **Appearance Control Center (`Settings → Appearance`)**: Two-column layout with **9 UI languages** (`en` / `zh-CN` / `zh-TW` / `ja` / `ko` / `es` / `fr` / `de` / `tr`), theme palettes, typography, motion presets, update channel selection (Stable / Beta), sanitized JSON backup/restore, and one-click updates.
-- **2D Flat Periodic Model Picker (Default) & 3D Keyboard Mode (`Ch8`)**: Ships with the lightweight pure-DOM 2D Flat Periodic Table by default (-80%+ payload, `~160 KB vs ~831 KB`, `0` resident WebGL2 contexts) while preserving the full interactive **3D Keyboard Mode** (originating from the author's design study repository [`RMvdesi/prism-periodic-console`](https://github.com/RMvdesi/prism-periodic-console) and integrated here under `GPL-3.0`) as an in-panel setting.
-- **Sidebar Project Partitions (`Ch17 projectPartitions`, Off by Default · 0 B)**: Opt-in on-demand module (`0 B` compiled/injected/resident when off); when enabled, supports custom 3-level project partition CRUD, native menu assignment, and atomic `project-partitions.json` persistence across restarts.
-- **Thought & Title Translator (`Ch5`)**: On-demand module (`0 B` injected when disabled) with zero-config machine translation or OpenAI-compatible streaming endpoints, OS proxy auto-detection + manual HTTP/SOCKS5 proxy, optional tool-summary & session-title translation, **1-Click Diagnose**, and clickable source paths/line numbers.
-- **Custom Static / Live Video Wallpaper (Beta · `Ch7`)**: Experimental on-demand module, off by default (`0 B` overhead); 100% local read-only streaming for images (JPG/PNG/WebP/GIF/AVIF) and videos (MP4/WebM) with opacity/blur/dim controls, **`convOverlay` (`0%..100%`) conversation scrim opacity slider**, Browser Hole avoidance, and `0fps` pause on blur/hide.
-- **Omni Browser, File Viewer & Inline Diff (`Ch2` / `Ch6`)**: Open bare links and local paths in the side pane, preview inline file diffs directly in conversation turns, stream large videos/audio/PDFs/tables/fonts, and right-click to copy paths, reveal files, or insert `@mentions`.
-- **Smoked Obsidian Surfaces & Workbench Enhancements (`Ch15` / `Ch16`)**: Unified faceted message bubbles, file-change strips, Artifact cards, and graphite keycaps; sticky code-block headers, manual folding for long code blocks, dedicated outline trigger and hover outlines on the conversation rail, `Alt+↑` / `Alt+↓` turn navigation, and conversation right-click `/btw` + native `/compact`, `/plan`, `/learn`, `/grill-me` slash commands.
-
 <details>
-<summary><strong>Technical details: performance, security, telemetry & configuration (click to expand)</strong></summary>
+<summary><strong>Technical details: architecture, security, telemetry & configuration (click to expand)</strong></summary>
 
-**Obsidian Prism (`v1.0.9-beta.4`)** provides Smoked Obsidian dark/daylight themes, host workbench & inline diff enhancements, a built-in side-pane browser and streaming multi-format file viewer, live quota telemetry, chain-of-thought translation, and experimental static/video wallpapers (Beta) for the Antigravity desktop client through a modular on-demand local plugin architecture — without altering host business logic or conflicting with external plugins:
+**Obsidian Prism (`v1.0.9-beta.4`)** provides Smoked Obsidian dark/daylight themes, host workbench & inline diff enhancements, a built-in side-pane browser and streaming multi-format file viewer, live quota telemetry, chain-of-thought translation, sidebar project partitions, and experimental static/video wallpapers (Beta) for the Antigravity desktop client through a modular on-demand local plugin architecture — without altering host business logic or conflicting with external plugins:
 
-- **Four Dark/Daylight Themes & Fine-Grained Controls**: Includes two dark palettes (**Obsidian Dark** & **Warm Charcoal**) and two daylight presets (**Daylight Crystal** & **Warm Alabaster**) with automatic host light/dark tracking, unified Smoked Obsidian faceted surfaces (message bubbles, file-change strips, Artifact cards, graphite keycaps, and single-frame inline file chips), plus 5 accent tones (Follow Model, Cobalt, Iris, Amber, and Graphite Monochrome `mono`), 3 corner radius scales, 4 code monospace font stacks with ligature toggle, and ambient glow intensity controls.
-- **Wave P3 300Hz Zero-Degradation Pipeline, 5-Step Ink Streaming & `0fps` Semantic Afterglow**: Achieves full `300.0 fps` mouse-sweep responsiveness without stripping frosted glass (`backdrop-filter`) or visual polish: eliminates interactive layout thrashing via scoped `WeakMap` visibility caching and `ResizeObserver`, expands top-level `:is()` selectors at load time (`230 → 0` `universal-via-:is` rules, `-85.93%` total universal rules), isolates `overview-panel` backdrop blur onto a static `::before` layer, uses linear-light `lmix()` + 3-channel TPDF shader dithering to eliminate 8-bit banding, renders streaming responses with `CSS.highlights` **5-step ink fade-in** (zero wrapper nodes, zero forced layout reflow across `34k+`-node sessions), caps steady-state background aurora to `~30fps`, and enters `0fps` idle sleep `1.2s` after activity ends.
-- **Host Workbench & Extension Panel Integration**: Synchronizes 24 theme color variables in real time to `plugin://*` extension `iframe` panels (Swarm, Pulse, etc.) via the host `preload` `postMessage` protocol to prevent white flashes; adds sticky headers to Markdown and Artifact code blocks with manual fold/unfold controls for completed blocks (`>= 48` lines, never auto-truncated, with scroll-anchor compensation); enhances the left conversation rail with chapter tick styles, on-hover prompt outline filtering, historical step folding, and `Alt+↑` / `Alt+↓` turn navigation; unifies terminal and background task surfaces with four-theme Console Well styling.
-- **Omni Native Browser Integration, Context Menu & Streaming File Viewer**: Configurable via `omniModule` (`"on" | "off"`) and `linkTarget` (`"builtin" | "external"`). Follows a **stock-first deference** rule: yields 100% of native `<a href="http...">` clicks, in-page search, external confirmation modals, and `<= 200MB` native media/CSV/PDF/HTML previews to Antigravity's built-in handlers. Uses `CSS.highlights` (Custom Highlight API) for zero-DOM-mutation activation of bare URLs, `localhost` ports, and local file paths, upgrading the side pane in-place only when the host shows size-limit or unsupported-file notices. Backed by a loopback-only (`127.0.0.1`) HTTP `206 Range` streaming gateway supporting frame-stepped large video inspection, millisecond audio waveform markers, checkerboard SVG/transparent-image zoom & PNG export, responsive local HTML sandboxes, PDF viewing, frozen-header `CSV/TSV/JSONL` search/sorting, and `TTF/OTF/WOFF2` font specimen waterfalls.
-- **Defense-in-Depth Security & Local Isolation**: Enforces top-level main-frame verification on all privileged `__agPrism*` CDP bindings (rejecting sub-`<iframe>` RPC calls); hardens the loopback streaming gateway and background daemon with fail-closed `Host` and cross-site request checks, UNC/NT device-path blocking, `realpath` blocking of sensitive credential files and Google/Antigravity core credential directories, and in-memory pre-write SHA-256 verification on updates; enforces Git repo boundaries, fail-closed `.git` gitfile/UNC checks, `--literal-pathspecs`, `--no-optional-locks`, and safe `[filter]` downgrade on Inline Diff RPC; isolates local HTML previews with per-directory `HMAC-SHA256` read-only sub-tokens and restricted `sandbox` attributes (without `allow-same-origin`), while preventing cross-origin `apiKey` reuse, disabling upstream redirects, and blocking cloud-metadata/unsafe ports in thought translation requests.
-- **Dual-Window Quota Telemetry & 512K Context Vial**: Aligns `vendor/pulse-dashboard/` with upstream [`ATtacK030130/antigrative-dashboard`](https://github.com/ATtacK030130/antigrative-dashboard) `v0.9.1` (MIT), supporting **5-hour and weekly quota pool tracking with linear depletion forecasts**, **main session vs. Swarm/subagent token attribution**, **cache hit rate** metrics, and CDP process-lineage multi-instance discovery. Exposes Overview, Trends, and Quotas views with workspace filtering on the Studio home dashboard, stores telemetry in an isolated local data directory, and yields automatically when standalone external plugins are active.
-- **Dual-Mode Thought Translator**: Isolated into an on-demand module (`0 B` injected when off) supporting zero-config **Machine Translation** and **OpenAI-Compatible Streaming Translation**, with zero-dependency async Windows/macOS OS system proxy auto-detection and keyless local endpoints (`localhost` / LAN Ollama, LM Studio, vLLM without requiring an API key); safely restores `file://` source paths and `#L` line-number jump pills under a strict `file://`-only protocol allowlist; adds a concurrency-limited (`max = 3`) viewport-priority queue, per-block retry/re-translate controls, **Immersive vs. Stacked Bilingual** view modes, and cache management. API keys and custom prompts are stored locally in `~/.gemini/config/` (`0600` permissions).
-- **Modular On-Demand Microkernel, Zero-`eval` LZSS & Sub-10ms Config Sync**: Splits the runtime into a lean `ui-runtime.js` microkernel and focused controller modules compiled with zero-`eval` synchronous UTF-16 LZSS compression (on-demand channels load separately only when enabled) and a unified disk cache (`.bundle-cache.json`) for fast cold starts, with `< 10 ms` single-flight incremental `refreshConfig` sync and API-key-sanitized JSON export/import.
+- **Four Dark/Daylight Themes & Fine-Grained Controls**: Two dark palettes (`obsidian`, `warm`) and two daylight presets (`crystal`, `alabaster`), unified Smoked Obsidian surfaces, 5 accent tones (`Follow Model`, `cobalt`, `iris`, `amber`, `mono`), 3 corner radius scales, 4 code font stacks, and ambient glow controls.
+- **Wave P3 300Hz Zero-Degradation Pipeline**: Scoped `WeakMap` visibility caching + `ResizeObserver` visibility, load-time `:is()` expansion (`230 → 0` `universal-via-:is` rules), linear-light `lmix()` + TPDF shader dithering, `CSS.highlights` 5-step ink fade-in, and `0fps` idle sleep after `1.2s`.
+- **Host Workbench, Omni Browser & Streaming File Viewer**: 24 theme CSS variables synced to `plugin://*` iframes; sticky/foldable Markdown & Artifact code blocks; `127.0.0.1` `206 Range` streaming gateway for large video, audio, SVG, PDF, HTML sandboxes, CSV/TSV/JSONL, and fonts.
+- **Defense-in-Depth Security**: Top-level main-frame verification on privileged `__agPrism*` CDP bindings; fail-closed `Host` / `Origin` validation; UNC/NT device-path & symlink blocking; pure read-only `node:fs` Git repo inspection (`project-git-info.mjs`) with credential redaction; SHA-256 update verification; `0600` local credential storage.
+- **On-Demand Microkernel & Sub-10ms Config Sync**: Lean `ui-runtime.js` microkernel + 24 budgeted on-demand channels compiled with zero-`eval` synchronous UTF-16 LZSS (`Ch1` shared `__agB91` + unified `.bundle-cache.json`).
 
 </details>
 
@@ -122,31 +172,17 @@ Off by default — enable it under **Settings → Appearance → Beta**. A switc
 
 ## Quick Start
 
-Obsidian Prism provides **standalone GUI/portable installers** (Windows / macOS / Linux) and **Node CLI / source-based native plugin deployment**, natively compatible with **`Antigravity v2.33.0+`** (automatically maintaining `--remote-debugging-port=0` on launch shortcuts and offering one-click relaunch recovery after in-app updates):
+### Install This Enhanced Fork (Recommended: Node CLI / Source Deployment)
+
+Requires **Node.js >= 22.0.0** (zero third-party `npm install` packages required):
 
 > [!IMPORTANT]
-> **Run the installer or terminal commands yourself — do NOT ask the host AI agent inside Antigravity to install or restart itself.**
-> Asking the IDE's own AI agent to run installers or kill/relaunch its host process mid-conversation can drop the active session or `--remote-debugging-port=0` bridge. Run the GUI installer or paste the Node CLI commands into your own terminal instead.
+> **Run terminal commands yourself outside Antigravity — do NOT ask the host AI agent inside Antigravity to install or restart itself.**
+> Asking the IDE's own AI agent to modify plugin state or restart its host process mid-conversation can drop the active chat or `--remote-debugging-port=0` bridge.
 
-### Option A: Standalone GUI / Portable Installer (Recommended for Most Users)
-Download the latest release binary directly below (or browse all versions & Beta pre-releases on [**GitHub Releases**](https://github.com/RMvdesi/obsidian-prism/releases)):
-1. **Windows (`x64`)**: Download [**`obsidian-prism-installer.exe`**](https://github.com/RMvdesi/obsidian-prism/releases/latest/download/obsidian-prism-installer.exe) and run it. With zero external runtime dependencies (no system Node.js required), it deploys the complete local plugin to `~/.gemini/config/plugins/obsidian-prism`, reuses the bundled Antigravity runtime headlessly to activate the background daemon immediately, and registers background startup protection (re-run the same `.exe` anytime for a one-click clean uninstall).
-   - *Using Kaspersky or strict endpoint AV?* Unsigned C# installers may trigger heuristic false positives — skip the `.exe` and use **Option B (Node CLI, zero binaries)** below!
-2. **macOS (`Apple Silicon & Intel Universal`)**: Download [**`Obsidian-Prism-macOS-universal.dmg`**](https://github.com/RMvdesi/obsidian-prism/releases/latest/download/Obsidian-Prism-macOS-universal.dmg), mount the disk image, drag `Obsidian Prism.app` into `/Applications`, and **double-click `Obsidian Prism.app` once** to complete local plugin deployment and `LaunchAgent` setup (the same app also provides one-click clean uninstall).
-3. **Linux (`Portable Archive`)**: Download [**`obsidian-prism-linux-portable.tar.gz`**](https://github.com/RMvdesi/obsidian-prism/releases/latest/download/obsidian-prism-linux-portable.tar.gz), extract it, and run `./install.sh` to deploy the local plugin and start the background daemon (requires Node.js >= 22; includes `./uninstall.sh` for clean removal).
-
-> **First-Launch OS Security Prompt (Open-Source Build Note)**
-> - **Windows SmartScreen**: Because the installer is currently built without a commercial EV code-signing certificate, if Windows shows *"Windows protected your PC"*, click **More info → Run anyway**. Free open-source code signing for official Windows release binaries is planned via [SignPath.io](https://signpath.io/) / [SignPath Foundation](https://signpath.org/), taking effect once the public CI signing pipeline is enabled on official public release tags (see [**Code Signing Policy (`CODE_SIGNING_POLICY.md`)**](./docs/CODE_SIGNING_POLICY.md)).
-> - **macOS 15+ Gatekeeper**: Because the Universal `.app` uses open-source ad-hoc signing (not notarized under a paid Apple Developer ID), if macOS blocks first launch due to browser quarantine, open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**, or strip the quarantine attribute once in Terminal before launching:
->   ```bash
->   xattr -cr "/Applications/Obsidian Prism.app"
->   ```
-
-### Option B: Node CLI / Source Deployment (Zero `.exe`, Ideal for Developers & Strict Antivirus Environments)
-Requires **Node.js >= 22.0.0** (zero third-party `npm install` packages needed):
 ```bash
-git clone https://github.com/RMvdesi/obsidian-prism.git
-cd obsidian-prism
+git clone -b custom/v1.0.9-beta.4 https://github.com/zhiweicoding/antigravity-obsidian-prism.git
+cd antigravity-obsidian-prism
 
 # 1. Full local plugin deployment (syncs all modules and starts the persistent background daemon)
 npm run install:plugin
@@ -154,94 +190,74 @@ npm run install:plugin
 # 2. Verify installation health, background daemon, and on-demand modules
 node tools/install-plugin.cjs --status
 ```
-Then open **Settings → Appearance** in Antigravity to expand the **Obsidian Prism** control panel.
 
-### Standard CLI Checklist & Thought Translator Setup
-- **Do NOT use `npm run inject` as an installer**: `npm run inject` only performs a one-shot temporary front-end injection. It does **not** install into `~/.gemini/config/plugins/obsidian-prism` and does **not** start the persistent background daemon — leaving Thought Translator, local telemetry, and wallpaper services offline and causing styles to disappear on reload, restart, or client update.
-- **Verify `--status` output**: confirm `installed: true`, `daemonAlive: true`, `hasThoughtTranslator: true`, and `hasWallpaperChannel: true`. If `bareAntigravityRunning: true` (typical right after an in-app update relaunches without flags), close Antigravity and reopen it once via your configured Desktop or Start Menu shortcut (which automatically carries `--remote-debugging-port=0`).
-- **Thought Translator Troubleshooting Checklist**:
-  1. **OFF by default**: Thought Translator ships disabled (`thoughtTranslate: "off"`, `0 B` injected). Open **Settings → Appearance → Obsidian Prism** and explicitly select **Machine Translation (zero-config)** or **AI Streaming** (and optionally toggle automatic session-title translation).
-  2. **No translation after enabling**: click the **1-Click Diagnose** button at the top of the Thought Translator settings card to inspect daemon bridge health, active mode/model configuration, OS proxy detection, and upstream connectivity — or re-run `node tools/install-plugin.cjs --status` to confirm `daemonAlive: true`.
-  3. **UI reverted right after an Antigravity update**: accept the daemon/watcher's single non-repeating relaunch prompt, or simply restart Antigravity once via its configured shortcut.
+After installation:
+1. Open **Settings → Appearance → Obsidian Prism** (or click the top-right `△` **Prism Control Dock** icon) to configure themes, modules, and **Custom Project Partitions (`projectPartitions`)**.
+2. **Do NOT use `npm run inject` as an installer**: `npm run inject` only performs a temporary single-window front-end injection without installing to `~/.gemini/config/plugins/obsidian-prism` or starting the persistent background daemon.
+
+### Looking for Upstream Official GUI Installers?
+
+Upstream official release installers for Windows (`.exe`), macOS Universal (`.dmg`), and Linux (`.tar.gz`) are published at [**`RMvdesi/obsidian-prism/releases`**](https://github.com/RMvdesi/obsidian-prism/releases). Note that upstream release binaries do **not** include this fork's customizations listed above; to apply this fork after installing or from source, run `npm run install:plugin` from this repository.
 
 ---
 
-## FAQ & `Antigravity v2.33.0+` Compatibility
+## FAQ & Compatibility (`Antigravity v2.33.0` – `v2.38.0+`)
 
-- **Which Antigravity host versions are verified?**
-  Supports **`Antigravity v2.33.0+`** (through `v2.36.0` / `Chrome/152`). See the [**Host Compatibility Matrix (`docs/host-compat/matrix.md`)**](./docs/host-compat/matrix.md) for per-version DOM/CSS/RPC changes and verified adaptation status.
-- **Why did Kaspersky (or another antivirus) flag `obsidian-prism-installer.exe`?**
-  Unsigned C# self-extracting executables that spawn background Node/Antigravity processes can trigger heuristic false positives in strict antivirus suites such as Kaspersky (free SignPath Foundation signing is planned for future official tagged releases per [`docs/CODE_SIGNING_POLICY.md`](./docs/CODE_SIGNING_POLICY.md)). **You do not need the `.exe` at all**: install cleanly via the **`.exe`-free Node CLI (`Option B`)** above (`git clone` + `npm run install:plugin`). Every line of source is pure, auditable JS/ESM with zero external npm dependencies and zero hidden PowerShell/WMI calls.
-- **Can I let the host AI agent inside Antigravity install Obsidian Prism for me?**
-  **Please run the GUI installer or terminal commands yourself — do NOT ask the host AI agent to install or restart itself.** Letting the agent modify plugin state or terminate/relaunch its own host process mid-turn can sever the active chat session, drop `--remote-debugging-port=0`, or mistakenly run `npm run inject` instead of `npm run install:plugin`.
-- **Why did the UI temporarily revert to stock right after an in-app update to `Antigravity v2.33.0+`?**
-  Starting in `Antigravity v2.33.0`, the host switched its local DevTools bridge to explicit opt-in (`--remote-debugging-port=0`, binding an ephemeral `127.0.0.1` port with a local token file), and Electron's built-in `quitAndInstall` updater relaunches the app once without command-line arguments. Obsidian Prism handles this automatically in two layers:
-  1. **Zero-Friction Daily Launch**: Both the installer and background daemon automatically maintain `--remote-debugging-port=0` on user Desktop, Start Menu, and Taskbar `Antigravity` shortcuts (silently restoring the flag if an app update overwrites shortcuts, and cleanly stripping it upon uninstall).
-  2. **One-Click Relaunch Recovery**: Whenever the daemon detects a running Antigravity instance launched without a local bridge port, it shows a **single non-repeating confirmation prompt** (at most once per host process lifetime) to gracefully close the current instance and relaunch with `--remote-debugging-port=0`; on macOS you can also launch via `open -a "/Applications/Antigravity.app" --args --remote-debugging-port=0`.
-- **Where should I share ideas, ask questions, or propose major features?**
-  - **Questions, ideas, themes & wallpaper showcases**: Join [**GitHub Discussions**](https://github.com/RMvdesi/obsidian-prism/discussions).
-  - **Major features (`> 3` files) or new on-demand channels (`Ch18+`)**: Read [**Roadmap & Channel Registry (`docs/ROADMAP.md`)**](./docs/ROADMAP.md) and align via an Issue / RFC before coding.
+- **Which Antigravity host versions are tested?**
+  Upstream supports **`Antigravity v2.33.0+`**; this fork has been verified live on **`Antigravity v2.38.0` (`Chrome/152`)** on macOS. See [**Host Compatibility Matrix (`docs/host-compat/matrix.md`)**](./docs/host-compat/matrix.md).
+- **Why did the UI temporarily revert after an Antigravity auto-update?**
+  Starting in `v2.33.0`, Antigravity requires `--remote-debugging-port=0` for the local CDP bridge, which the in-app updater may omit once immediately after `quitAndInstall`. Accept the daemon's single relaunch prompt or relaunch via your shortcut (on macOS: `open -a "/Applications/Antigravity.app" --args --remote-debugging-port=0`).
+- **Why is Thought Translator / Project Partitions / Wallpaper off out of the box?**
+  Optional on-demand channels are opt-in (`0 B` overhead when disabled). Enable them anytime in **Settings → Appearance → Obsidian Prism** or the `△` Prism Control Dock.
 
 <details>
-<summary><strong>CLI Utilities & Repository Structure (Click to expand)</strong></summary>
+<summary><strong>CLI Utilities & Repository Layout (Click to expand)</strong></summary>
 
 #### Common CLI Commands
 ```bash
-npm run inject                 # One-shot live injection into running Antigravity windows
+npm run install:plugin         # Deploy full plugin to ~/.gemini/config/plugins/obsidian-prism & start daemon
+node tools/install-plugin.cjs --status  # Inspect installation health, daemon PID & active channels
+npm run inject                 # One-shot live injection into running Antigravity windows (dev only)
 npm run remove                 # Cleanly remove all styles/widgets and restore stock UI
-npm run archive:conversations  # Inspect conversation DB bloat & safely archive old subagent sessions offline (reversible)
-npm run test:gates             # Run all 6 architectural, security, budget, i18n & version gates
+npm run test:gates             # Run all 28 automated architectural, security, budget, i18n & version gates
 npm run version:check          # Verify all static version anchors & CHANGELOG hygiene
 npm test                       # Run full zero-dependency security, bundle & regression test suite
-npm run build:installer        # Build standalone Windows installer (.exe)
-npm run build:macos            # Build standalone macOS Universal bundle (.dmg)
 ```
 
 #### Core Repository Layout
 ```text
-obsidian-prism/
+antigravity-obsidian-prism/
 ├── plugin.json                         # Antigravity native plugin manifest (obsidian-prism@1.0.9-beta.4)
 ├── LICENSE / NOTICE / CITATION.cff     # GPL-3.0 license, attribution terms & citation metadata
 ├── THIRD_PARTY_NOTICES.md              # Preserved copyright & license notices for MIT upstreams
-├── assets/                             # Vector plugin icon & documentation screenshots
-├── docs/                               # README.zh-CN.md, ROADMAP.md, host-compat/matrix.md, CODE_SIGNING_POLICY.md, CONTRIBUTORS.md, adr/
-├── .github/                            # ARCHITECTURE.md, CONTRIBUTING.md, AI_POLICY.md, SECURITY.md, workflows & templates
-├── cdp.js / inject.js / remove.js      # Zero-eval LZSS compiler, on-demand disk cache & attach/removal
-├── style.css                           # Four themes, Smoked Obsidian surfaces & workbench styles
-├── i18n-locales.js / i18n-core.js      # 9-language localization tables (zh-CN/zh-TW/en/ja/ko/es/fr/de/tr)
-├── motion-engine.js / animated-icons.js# 4-tier damped spring physics & animated UI icons
-├── ripple-core.js / conv-aura.js       # 300Hz split-rate WebGL2 horizon shader & 0fps semantic cues
-├── smooth-caret.js / dual-mascot-rig.js# Read/write-separated caret tracking & pixel mascot rig
-├── usage-core.js / vial-core.js        # Quota forecast functions & 512K shallow-water vial renderer
-├── pulse-vial-bridge.js                # Context slice breakdown & 5h/weekly quota popover bridge
-├── settings-panel.js                   # Settings UI (themes, presets, sanitized backup)
-├── home-studio-panel.js                # Controller 1: Studio home dashboard (Overview/Trends/Quotas)
-├── home-ripple-host.js                 # Controller 2: Home glyph ripple matrix host controller
-├── model-glyph-crystal.js              # Controller 3: Model glyph & WebGL2 prism bar controller
-├── stream-choreography.js              # Controller 4: CSS.highlights 5-step ink fade & table row throttle
-├── prism-rim-canvas.js                 # Controller 5: Cursor-reactive border highlight controller
-├── host-workbench-enhancer.js          # Controller 6: Extension panel theme bridge, code fold & rail outline
-├── ui-runtime.js                       # Frontend microkernel: fast config sync & lifecycle orchestration
-├── src/                                # Layered core (L0–L3): config / utils / cdp / compat / compiler / channels (17 on-demand channels) / security / runtime / platform / daemon
-├── sidecars/daemon/                    # Persistent local daemon (settings/metrics/usage/repo/archiver/thought/omni/inline-diff/wallpaper-beta/partitions)
-├── vendor/                             # 17 on-demand channels: pulse-dashboard (v0.9.1), effort-slider, thought-translator, inline-diff, wallpaper, omni-viewer, sidebar-studio, host-i18n, periodic-picker, clawd-mascot, prompt-suggester & project-partitions (Ch17)
-└── installer/ & tools/                 # Windows (C#) / macOS (Swift) / Linux native-plugin installers & scripts
+├── docs/                               # README.zh-CN.md, README.zh-TW.md, README.ja.md, README.ko.md, ROADMAP.md, adr/
+├── style.css                           # Four themes, Smoked Obsidian surfaces & titlebar no-drag fix
+├── src/
+│   ├── config/store.cjs                # Config & partition color validation + atomic persistence
+│   ├── channels/
+│   │   ├── registry.cjs                # Single channel registry (24 budgeted channels)
+│   │   └── builder-project-partitions.cjs # Dedicated Ch17 compiler (extracted in this fork)
+│   └── daemon/
+│       ├── project-git-info.mjs        # Pure node:fs read-only Git branch & remote inspector (new in this fork)
+│       └── project-partitions-rpc.mjs  # Partition CRUD + gitInfo daemon RPC bridge
+└── vendor/
+    ├── prism-dock/dock-shell.js        # Prism Control Dock + titlebar clickability fix
+    └── project-partitions/             # Ch17 host store, client controller, CSS/i18n & extracted widgets
 ```
+
 </details>
 
 ---
 
-## License, Derivative Rules & Citation
+## License, Derivative Rules, Citation & Credits
 
 ### 1. Open-Source License & Mandatory Attribution (`GPL-3.0-only` + `NOTICE`)
-**Obsidian Prism** (`Copyright (C) 2026 RMvdesi`) is licensed under the **[GNU General Public License v3.0 (`GPL-3.0-only`)](./LICENSE)** with mandatory Section 7 attribution terms in **[`NOTICE`](./NOTICE)**.
 
-- **Periodic Table Design Provenance**: The Channel 8 periodic-table model picker (both the default 2D flat mode and optional 3D keyboard mode) originates from the author's separate design study repository **[`RMvdesi/prism-periodic-console`](https://github.com/RMvdesi/prism-periodic-console)** (`All Rights Reserved`) and is implemented and released here by the original author under **`GPL-3.0-only`**.
+This fork preserves upstream **Obsidian Prism**'s **[GNU General Public License v3.0 (`GPL-3.0-only`)](./LICENSE)** and mandatory Section 7 attribution terms in **[`NOTICE`](./NOTICE)**:
 
-Any fork, modification, port, or redistribution must comply with all three requirements:
-1. **Same-License Copyleft**: Any derivative plugin, theme bundle, or installer incorporating code from Obsidian Prism must be distributed under **`GPL-3.0`** with complete corresponding source code disclosed. Proprietary bundling, obfuscation lock-in, or closed-source commercial resale is prohibited.
-2. **Preserve Attribution Chain**: Retain [`LICENSE`](./LICENSE), [`NOTICE`](./NOTICE), and [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) intact, and keep visible credit linking back to `@RMvdesi` and `RMvdesi/obsidian-prism` in your README and settings UI.
-3. **Mark Modifications & Non-Endorsement**: Document modification dates and summaries in altered files, and do not distribute modified forks under the unmodified `Obsidian Prism` name as official releases without written permission.
+1. **Same-License Copyleft**: Any derivative plugin, theme bundle, or installer incorporating code from Obsidian Prism or this fork must be distributed under **`GPL-3.0`** with complete corresponding source code disclosed.
+2. **Preserve Attribution Chain**: Retain [`LICENSE`](./LICENSE), [`NOTICE`](./NOTICE), and [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) intact, and credit `@RMvdesi` and `RMvdesi/obsidian-prism`.
+3. **Modification Notice**: Fork modifications (`custom/v1.0.9-beta.4`, 2026-12-06) are clearly documented above; this repository is independently maintained and not an official upstream release.
 
 #### Downstream Attribution Snippet
 ```markdown
@@ -260,35 +276,21 @@ Any fork, modification, port, or redistribution must comply with all three requi
 }
 ```
 
----
-
 ### 2. Upstream Open-Source Credits
 
-Absorbed and adapted third-party components were originally released under the **MIT License** (compatible with `GPL-3.0-only`), with full copyright and permission notices preserved in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md):
+Heartfelt gratitude to **[@RMvdesi](https://github.com/RMvdesi)** for creating **Obsidian Prism** (`RMvdesi/obsidian-prism` and `RMvdesi/prism-periodic-console`), and to all upstream MIT projects integrated by upstream (notices preserved in [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)):
 
 1. **[0DNANCY/agy-claude-style](https://github.com/0DNANCY/agy-claude-style)** — `MIT License`, `Copyright (c) 2026 0DNANCY` (Base palette tokens, spring physics foundation, WebGL2 horizon/glyph wavefield, pixel mascot foundation, and initial bundler).
 2. **[ATtacK030130/antigrative-dashboard](https://github.com/ATtacK030130/antigrative-dashboard)** (`v0.9.1`) — `MIT License`, `Copyright (c) 2026 AG Pulse contributors` (Absorbed and adapted in `vendor/pulse-dashboard/` for live token throughput, cache hit rate, 5h/weekly quota forecasting, main/subagent token attribution, and CDP process-lineage discovery).
 3. **[LLYSH-HANNARI/antigravity-Codex-Claude-effort-slider](https://github.com/LLYSH-HANNARI/antigravity-Codex-Claude-effort-slider)** — `MIT License`, `Copyright (c) 2026 LLYSH-HANNARI` (Absorbed and adapted in `vendor/effort-slider/` for model-menu reasoning effort slider and smart coexistence yielding).
-4. **[yiheng8023/antigravity-chinese](https://github.com/yiheng8023/antigravity-chinese)** (`v3.3.63`) — `MIT License`, `Copyright (c) 2026 Antigravity Chinese Localization Contributors` (Upstream `zh-CN` dictionary source & UI localization pattern reference; re-architected in `vendor/host-i18n/` as an on-demand runtime localization module without modifying host packages, featuring universal 4-layer auto-yield, ping-pong circuit breaker, and `WeakMap` lossless `destroy()`).
+4. **[yiheng8023/antigravity-chinese](https://github.com/yiheng8023/antigravity-chinese)** (`v3.3.63`) — `MIT License`, `Copyright (c) 2026 Antigravity Chinese Localization Contributors` (Upstream `zh-CN` dictionary source & UI localization pattern reference; re-architected in `vendor/host-i18n/`).
 5. **[Nwflower/dsh-claude-style](https://github.com/Nwflower/dsh-claude-style)** — Minimalist Studio layout, composer framing, and warm alabaster daylight palette reference.
 6. **[Microqian2th/dsh-codex-effort-slider](https://github.com/Microqian2th/dsh-codex-effort-slider)** — Detent track snapping, hysteresis thresholds, and damped motion curve reference.
 7. **[mobius/dsh-performance-slider](https://github.com/mobius/dsh-performance-slider)** — Performance tier slider interaction and live visual feedback reference.
 8. **[claudenoshujin/claude-web](https://github.com/claudenoshujin/claude-web)** (by `lulu`) — Mascot stacking interaction reference (clean-room independent physics implementation).
-9. **[wp3171216237/dsh-TUI](https://github.com/wp3171216237/dsh-TUI)** — `MIT License`, `Copyright (c) 2026 chimney (@wp3171216237)` (Visual silhouette, cobalt-blue + white-belly palette, and water-spout animation concept reference for the **Deepy** DeepSeek pixel whale mascot, cleanly adapted in `dual-mascot-rig.js`).
+9. **[wp3171216237/dsh-TUI](https://github.com/wp3171216237/dsh-TUI)** — `MIT License`, `Copyright (c) 2026 chimney (@wp3171216237)` (**Deepy** DeepSeek pixel whale design & water-spout inspiration, cleanly adapted in `dual-mascot-rig.js`).
 
----
+### 3. Upstream Contributors & Policies
 
-### 3. Community Contributors
-
-Heartfelt thanks to every community contributor whose Pull Requests, security hardening, performance profiling, and bug reports help shape Obsidian Prism!
-
-- **Full Hall of Contributors & Detailed Credits**: See [**`docs/CONTRIBUTORS.md`**](./docs/CONTRIBUTORS.md) (permanently crediting all PR authors and key issue reporters, alongside release notes in [`CHANGELOG.md`](./CHANGELOG.md)).
-- General questions, ideas, and showcase posts belong in [**Discussions**](https://github.com/RMvdesi/obsidian-prism/discussions); bug reports and contributions via [Issues](https://github.com/RMvdesi/obsidian-prism/issues) and [Pull Requests](https://github.com/RMvdesi/obsidian-prism/pulls) are always welcome (please review [`.github/CONTRIBUTING.md`](./.github/CONTRIBUTING.md) and [`docs/ROADMAP.md`](./docs/ROADMAP.md) first).
-
----
-
-### 4. Code Signing Policy & Release Verification
-
-- **Code Signing Policy**: Full signing scope, reproducible public-CI two-step signing order, and approval governance are documented in [**`docs/CODE_SIGNING_POLICY.md`**](./docs/CODE_SIGNING_POLICY.md). Free open-source code signing for official Windows release binaries (`obsidian-prism-watcher.exe` and `obsidian-prism-installer.exe`) is planned to be provided by [SignPath.io](https://signpath.io/) with a certificate issued by the [SignPath Foundation](https://signpath.org/), **taking effect once the public CI signing pipeline is enabled on official public release tags** (unsigned builds continue to trigger standard OS first-run prompts until enabled).
-- **License, Project Members & Security Policy**: Obsidian Prism is publicly auditable open-source software with zero runtime npm dependencies under **[`GPL-3.0-only`](./LICENSE)** (with [`NOTICE`](./NOTICE)). Project maintainers and contributors are listed in [`docs/CONTRIBUTORS.md`](./docs/CONTRIBUTORS.md), and vulnerability disclosure & artifact revocation procedures are documented in [`.github/SECURITY.md`](./.github/SECURITY.md).
-- **Verifying Releases**: Every GitHub Release publishes a CI-generated `SHA256SUMS.txt` checksum file. Users can verify SHA-256 digests anytime before running any binary, and verify Authenticode signatures via PowerShell `Get-AuthenticodeSignature` once SignPath signing is enabled.
+- **Hall of Contributors**: [**`docs/CONTRIBUTORS.md`**](./docs/CONTRIBUTORS.md)
+- **Code Signing Policy & Security**: [**`docs/CODE_SIGNING_POLICY.md`**](./docs/CODE_SIGNING_POLICY.md) · [**`.github/SECURITY.md`**](./.github/SECURITY.md)
