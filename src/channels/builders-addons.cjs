@@ -10,7 +10,7 @@ const {
   computeHash,
   serializeJsonForEval,
 } = require('../utils/fs-safe.cjs');
-const { VALIDATORS, PARTITIONS_BINDING, reconcileConfigAliases } = require('../config/schema.cjs');
+const { VALIDATORS, reconcileConfigAliases } = require('../config/schema.cjs');
 const { resolveBundleCachePathOption } = require('../compiler/cache-validate.cjs');
 const { minifyCss } = require('../compiler/css-pack.cjs');
 const { tokenizeJs } = require('../compiler/js-tokenizer.cjs');
@@ -27,6 +27,7 @@ const { CHANNEL_MAIN_FRAME_HOST_GUARD } = require('./host-guard.cjs');
 const { tagChannelExpressionHash } = require('./channel-spec.cjs');
 const { buildMascotStageBundleExpression } = require('./builders-prism-dock.cjs');
 const { createVisualAccentsBuilder } = require('./builder-visual-accents.cjs');
+const { createProjectPartitionsBuilder } = require('./builder-project-partitions.cjs');
 
 function createAddonChannelBuilders({ rootDir, readConfig, readProjectPartitionsData = null, bundleCache }) {
   function shouldEnableThought(config = null) {
@@ -658,95 +659,8 @@ ${CHANNEL_MAIN_FRAME_HOST_GUARD}
   })()`, codeHash);
   }
 
-  function shouldEnableProjectPartitions(config = null) {
-    const cfg = config && typeof config === 'object' ? reconcileConfigAliases(config) : readConfig();
-    return cfg.projectPartitions === 'on' || cfg.projectPartitions === true;
-  }
-
-  function readCompiledProjectPartitionsAssets(opts = null) {
-    const rels = [
-      'vendor/project-partitions/partitions-ui.js',
-      'vendor/project-partitions/partitions-host.js',
-      'vendor/project-partitions/partitions-client.js',
-    ];
-    const absPaths = rels.map((rel) => path.join(rootDir, ...rel.split('/')));
-    if (absPaths.some((p) => !fs.existsSync(p))) return { sig: '', minRuntime: '', codeHash: '' };
-    const sig = absPaths.map((p) => getFileSig(p)).join('|');
-    const cachePath = resolveBundleCachePathOption(opts);
-    const curMem = bundleCache.getChannelMemCache('projectPartitions');
-    if (!cachePath && curMem && curMem.sig === sig && curMem.codeHash) return curMem;
-    const fileEntries = rels.map((rel, i) => ({ rel, fullPath: absPaths[i] }));
-    return bundleCache.resolveChannelAssetsWithDiskCache({
-      channelName: 'projectPartitions',
-      sig,
-      fileEntries,
-      opts,
-      compileFn: () => {
-        const rawBody = absPaths.map((p) => fs.readFileSync(p, 'utf8')).join(';\n');
-        const minBody = minifySingleSource(rawBody, { allowMemberProps: false });
-        const wTpl = `(() => {try{${CHANNEL_MAIN_FRAME_HOST_GUARD}
-const D=document,W=window,T=(f)=>{try{return f();}catch{}},gP=(k)=>W[k]||globalThis[k],P='__agPrismProjectPartitions';
-const clr=()=>{T(()=>gP(P)?.destroy?.());T(()=>D.documentElement?.removeAttribute?.('data-ag-prism-project-partitions'));for(const id of['ag-prism-project-partitions-css','ag-prism-part-hide-css'])T(()=>D.getElementById?.(id)?.remove?.());for(const s of['','Factory','Ui','Host']){const k=P+s;T(()=>{delete W[k];});T(()=>{delete globalThis[k];});}};
-const bootCfg=__BC__,th=__TH__,bp=__BP__,bpe=__BPE__,pb=__PB__;
-const mnt=()=>{if(needDomMarkerOnReady&&!hasDomMarker()&&(isPlainHttpLocalhost||!/\\bantigravity\\b/i.test(String(D.title||''))))return{ok:false,status:'skipped-non-host'};const bx={liveCfg:null};T(()=>{const st=gP('__agPrism')?.getState?.()||gP('__agClaudeStyle')?.getState?.();if(st&&st.cfg&&typeof st.cfg==='object')bx.liveCfg=st.cfg;});if(bx.liveCfg&&bx.liveCfg.projectPartitions!==undefined&&bx.liveCfg.projectPartitions!=='on'&&bx.liveCfg.projectPartitions!=='true'&&bx.liveCfg.projectPartitions!==true){clr();return{ok:true,status:'off',skippedByLiveCfg:true};}const ec=bx.liveCfg||bootCfg,ex=gP(P);if(ex&&ex.__prismCodeHash===th&&ex.getStatus?.()?.status!=='destroyed'){T(()=>ex.sync?.(ec));return{ok:true,reused:true,codeHash:th};}clr();
-__RAW_BODY__;
-const fa=gP(P+'Factory');let md=null;if(fa&&typeof fa.mountProjectPartitions==='function')md=fa.mountProjectPartitions({root:W,doc:D,config:ec,initialState:bp,hasPersistedState:bpe,persistBinding:pb});if(md&&typeof md==='object'){md.__prismCodeHash=th;T(()=>{W[P]=md;});T(()=>{globalThis[P]=md;});}return{ok:true,status:'mounted',codeHash:th};};
-if((needDomMarkerOnReady||!D.documentElement)&&typeof D.addEventListener==='function'){D.addEventListener('DOMContentLoaded',()=>T(mnt),{once:true});return{ok:true,status:'deferred',codeHash:th};}return mnt();}catch(err){return __ERR_BND__(err);}})()`;
-        const minWrap = minifySingleSource(wTpl, { allowMemberProps: false })
-          .replace(/liveCfg\.projectPartitions!==void 0/g, 'liveCfg.projectPartitions!==undefined')
-          .replace(/__ERR_BND__\(([^)]+)\)/, (_, v) => `{ ok: false, status: 'error', channel: 'projectPartitions', error: String(${v} && ${v}.message || ${v}).slice(0, 300), stack: String(${v} && ${v}.stack || '').slice(0, 600) }`);
-        const minRuntime = minWrap.replace('__RAW_BODY__', () => minBody);
-        return { minRuntime, codeHash: computeHash(minRuntime) };
-      },
-      toCacheEntry: (assets, sourceHash) => ({
-        sourceHash,
-        codeHash: assets.codeHash,
-        minRuntime: assets.minRuntime,
-        payloadSha256: sha256Text(`${assets.codeHash}\0${assets.minRuntime}`),
-        updatedAt: Date.now(),
-      }),
-      fromCacheEntry: (entry) => ({ minRuntime: entry.minRuntime, codeHash: entry.codeHash }),
-    });
-  }
-
-  // 第十七通道独立注入（侧边栏项目三级分区目录）：默认 off 态 0 B，零 Ch1 负担，支持热插拔与无损卸载
-  function buildProjectPartitionsExpression(config = null, opts = null) {
-    let resolvedCfg = config;
-    let resolvedOpts = opts;
-    if (
-      !resolvedOpts &&
-      config &&
-      typeof config === 'object' &&
-      ('cachePath' in config || 'noDiskCache' in config || 'deferCacheWrite' in config) &&
-      !('projectPartitions' in config)
-    ) {
-      resolvedOpts = config;
-      resolvedCfg = null;
-    }
-    const cfg = resolvedCfg && typeof resolvedCfg === 'object' ? reconcileConfigAliases(resolvedCfg) : readConfig();
-    if (!shouldEnableProjectPartitions(cfg)) return '';
-    const { minRuntime, codeHash } = readCompiledProjectPartitionsAssets(resolvedOpts);
-    if (!minRuntime || !codeHash) return '';
-
-    const bootCfgJson = serializeJsonForEval({ projectPartitions: cfg.projectPartitions, language: cfg.language || cfg.lang || 'auto' });
-    const hashJson = serializeJsonForEval(codeHash);
-    const persisted = typeof readProjectPartitionsData === 'function' ? readProjectPartitionsData() : { exists: false, data: null };
-    const bootPartitionsJson = serializeJsonForEval(persisted && persisted.exists ? persisted.data : null);
-    const bootPartitionsExists = Boolean(persisted && persisted.exists);
-    const persistBindingJson = serializeJsonForEval(PARTITIONS_BINDING);
-
-    return tagChannelExpressionHash(
-      minRuntime
-        .replace('__BC__', () => bootCfgJson)
-        .replace('__TH__', () => hashJson)
-        .replace('__BP__', () => bootPartitionsJson)
-        .replace('__BPE__', () => (bootPartitionsExists ? 'true' : 'false'))
-        .replace('__PB__', () => persistBindingJson),
-      codeHash
-    );
-  }
-
   const visualAccentsBuilder = createVisualAccentsBuilder({ rootDir, readConfig, bundleCache });
+  const projectPartitionsBuilder = createProjectPartitionsBuilder({ rootDir, readConfig, readProjectPartitionsData, bundleCache });
 
   return {
     shouldEnableThought,
@@ -756,8 +670,7 @@ if((needDomMarkerOnReady||!D.documentElement)&&typeof D.addEventListener==='func
     shouldEnableMascot,
     buildMascotChannelExpression,
     buildSuggesterExpression,
-    shouldEnableProjectPartitions,
-    buildProjectPartitionsExpression,
+    ...projectPartitionsBuilder,
     ...visualAccentsBuilder,
   };
 }

@@ -100,7 +100,11 @@ function createConfigStore({ rootDir = path.resolve(__dirname, '..', '..'), conf
         const name = typeof p.name === 'string' ? p.name.trim().slice(0, 60) : '';
         if (!id || !name || seenIds.has(id)) continue;
         seenIds.add(id);
-        partitions.push({ id, name, collapsed: Boolean(p.collapsed) });
+        const rawColor = typeof p.color === 'string' ? p.color.trim() : '';
+        const color = /^#[0-9a-fA-F]{6}$/.test(rawColor) ? rawColor.toUpperCase() : '';
+        const item = { id, name, collapsed: Boolean(p.collapsed) };
+        if (color) item.color = color;
+        partitions.push(item);
       }
     }
     const projectToPartition = emptyMap();
